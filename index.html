@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Geometry Unit 1 Assessment Generator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{font-family:Arial,sans-serif;background:#f0f7fb;color:#1f2933;margin:0;padding:20px}
+.container{max-width:1000px;margin:auto}
+.hero{background:#0f2d44;color:white;padding:24px;border-radius:12px}
+.card{background:white;border-left:6px solid #2f80a8;padding:18px;border-radius:10px;margin-top:18px}
+.yellow{border-left-color:#f2b705;background:#fff8e6}
+.green{border-left-color:#3ca65c;background:#eefaf1}
+.purple{border-left-color:#9c64a6;background:#f3e5f5}
+.problem{background:white;border:1px solid #d6e6ef;border-radius:8px;padding:14px;margin:12px 0}
+button{background:#0f2d44;color:white;border:0;padding:12px 18px;border-radius:8px;cursor:pointer;font-size:16px}
+.badge{display:inline-block;background:#0f2d44;color:white;padding:6px 10px;border-radius:6px;margin-bottom:8px}
+textarea{width:100%;min-height:80px;border:1px solid #d6e6ef;border-radius:8px;padding:10px;font-family:Arial}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="hero">
+<h1 style="margin:0;">Geometry | Unit 1 Assessment</h1>
+<p style="margin:8px 0 0;">Foundations, Measurement, and Transformations</p>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0;color:#0f2d44;">Assessment Directions</h2>
+<p>Click the button below to generate your unique Unit 1 Assessment. You will receive <strong>6 problems</strong>: 2 from each week of Unit 1.</p>
+<p>Record your screen as you work through the problems. Your goal is to explain your thinking clearly, not just give final answers.</p>
+<p><strong>Recommended recording length:</strong> 3–5 minutes.</p>
+<button onclick="generateAssessment()">Generate My Assessment</button>
+<p id="codeBox" style="font-weight:bold;margin-top:12px;"></p>
+</div>
+
+<div id="assessment"></div>
+
+<div class="card yellow">
+<h2 style="margin-top:0;color:#0f2d44;">What to Include in Your Recording</h2>
+<p>☐ Read each problem aloud or summarize it.</p>
+<p>☐ Show your work clearly.</p>
+<p>☐ Use correct vocabulary and units.</p>
+<p>☐ Explain why your answer makes sense.</p>
+<p>☐ At the end, explain which problem was most challenging and why.</p>
+</div>
+
+<div class="card green">
+<h2 style="margin-top:0;color:#0f2d44;">Sentence Starters</h2>
+<p>☐ “The problem is asking me to...”</p>
+<p>☐ “I know this is a translation/reflection/rotation because...”</p>
+<p>☐ “I used this unit because...”</p>
+<p>☐ “My answer makes sense because...”</p>
+<p>☐ “A possible mistake would be...”</p>
+</div>
+
+<div class="card purple">
+<h2 style="margin-top:0;color:#0f2d44;">Performance Indicators</h2>
+<p><strong>3 = Proficient:</strong> I solve accurately, use correct vocabulary/units, and explain my reasoning clearly.</p>
+<p><strong>2 = Developing:</strong> I solve most problems correctly, but some explanations or details need more support.</p>
+<p><strong>1 = Beginning:</strong> I need more support with the skills or explaining my reasoning.</p>
+</div>
+
+</div>
+
+<script>
+const week1 = [
+{title:"Week 1: Geometry Vocabulary", q:"Explain the difference between a line, a ray, and a line segment. Include a simple example or sketch for each."},
+{title:"Week 1: Angle Vocabulary", q:"Classify these angles and explain how you know: 35°, 90°, 125°, and 180°."},
+{title:"Week 1: Parallel and Intersecting Lines", q:"Describe the difference between parallel lines and intersecting lines. Then explain where perpendicular lines fit in."},
+{title:"Week 1: Geometric Objects", q:"Choose three terms from this list and define them clearly: point, line, plane, angle, circle, perpendicular lines, parallel lines."}
+];
+
+const week2 = [
+{title:"Week 2: Customary Units", q:"A hallway is 18 feet long. Convert the length to inches and yards. Explain when each unit would be useful."},
+{title:"Week 2: Metric Units", q:"A path is 3.6 kilometers long. Convert it to meters. Then explain why kilometers may be a better unit than centimeters for this situation."},
+{title:"Week 2: Scale Drawing", q:"A blueprint uses the scale 1 cm = 4 meters. A room is 7 cm long and 5 cm wide on the blueprint. Find the actual dimensions and explain how you used the scale."},
+{title:"Week 2: Error", q:"A table is measured as 80 cm to the nearest centimeter. Find the greatest possible error and explain what it means."},
+{title:"Week 2: Percent Error", q:"A student estimates a distance as 95 feet. The actual distance is 100 feet. Find the percent error and explain whether the estimate was reasonable."}
+];
+
+const week3 = [
+{title:"Week 3: Translation", q:"Triangle ABC has A(1,2), B(4,2), and C(2,5). Translate the triangle 3 units right and 2 units down. Give the new coordinates and explain the rule."},
+{title:"Week 3: Reflection", q:"Reflect the points A(3,4), B(5,1), and C(2,-2) over the y-axis. Give the new coordinates and explain what changed."},
+{title:"Week 3: Rotation", q:"Rotate the points A(2,3), B(4,1), and C(1,5) 180° around the origin. Give the new coordinates and explain the rule."},
+{title:"Week 3: Transformation Type", q:"A figure moves from A(2,3) to A′(-2,3), B(4,1) to B′(-4,1), and C(1,5) to C′(-1,5). Identify the transformation and explain how you know."},
+{title:"Week 3: Symmetry", q:"Explain how a square can map onto itself using rotations and reflections. Include at least two transformations that work."}
+];
+
+function pickTwo(arr){
+    let copy=[...arr];
+    copy.sort(()=>Math.random()-0.5);
+    return copy.slice(0,2);
+}
+
+function generateAssessment(){
+    const code = "U1-" + Math.floor(100000 + Math.random()*900000);
+    document.getElementById("codeBox").innerHTML = "Assessment Code: " + code + " — Say this code at the beginning of your recording.";
+
+    const problems = [
+        ...pickTwo(week1),
+        ...pickTwo(week2),
+        ...pickTwo(week3)
+    ];
+
+    problems.sort(()=>Math.random()-0.5);
+
+    let html = '<div class="card"><h2 style="margin-top:0;color:#0f2d44;">Your Assessment Problems</h2>';
+    problems.forEach((p,i)=>{
+        html += `
+        <div class="problem">
+            <span class="badge">Problem ${i+1}</span>
+            <h3 style="color:#0f2d44;margin-top:6px;">${p.title}</h3>
+            <p>${p.q}</p>
+            <p><strong>Explain:</strong> What steps did you use, and how do you know your answer makes sense?</p>
+            <textarea placeholder="Optional planning space. You may type notes here before recording."></textarea>
+        </div>`;
+    });
+    html += '</div>';
+
+    document.getElementById("assessment").innerHTML = html;
+}
+</script>
+</body>
+</html>
