@@ -1,14 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
-  <title>Geometry Unit 1 Assessment</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geometry Unit 1 Assessment — Redesigned</title>
+<style>
 
-  <style>
     :root {
       --navy: #0f2d44;
       --blue: #f0f7fb;
@@ -421,1383 +418,405 @@
         display: none !important;
       }
     }
-  </style>
+  
+
+/* Redesign additions */
+.assessmentLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.8fr);
+  gap: 18px;
+  align-items: start;
+}
+.stickyWork {
+  position: sticky;
+  top: 12px;
+}
+.finalAnswer {
+  margin-top: 16px;
+  padding: 14px;
+  border: 2px solid var(--blue-border);
+  border-radius: 9px;
+  background: var(--blue);
+}
+.finalAnswer label {
+  display:block;
+  margin-bottom:6px;
+  font-weight:bold;
+  color:var(--navy);
+}
+.talkPrompt {
+  margin-top: 12px;
+  padding: 13px;
+  border-left: 5px solid var(--yellow-border);
+  border-radius: 8px;
+  background: var(--yellow);
+}
+.workSaved {
+  margin-top:8px;
+  font-size:14px;
+  color:#315d3e;
+  font-weight:bold;
+}
+@media (max-width: 850px) {
+  .assessmentLayout { grid-template-columns: 1fr; }
+  .stickyWork { position: static; }
+}
+</style>
 </head>
-
 <body>
-  <div class="wrap">
-    <header class="hero">
-      <h1>Geometry | Unit 1 Assessment</h1>
-      <p>Foundations, Measurement, and Transformations</p>
-    </header>
+<div class="wrap">
+<header class="hero">
+  <h1>Geometry | Unit 1 Assessment</h1>
+  <p>Foundations, Measurement, and Transformations</p>
+</header>
 
-    <section class="card info" id="introSection">
-      <h2>Assessment Directions</h2>
+<section class="card info" id="introSection">
+  <h2>Show What You Know</h2>
+  <p>You will complete <strong>6 randomized problems</strong>: two from each part of Unit 1. Record your screen and talk through your reasoning as you work.</p>
 
-      <p>
-        This assessment contains six randomly generated problems:
-        two from each week of Unit 1.
-      </p>
+  <div class="card danger">
+    <h3 style="margin-top:0;">Before You Start</h3>
+    <p>☐ Start your screen recording.</p>
+    <p>☐ Make sure the full browser window is visible.</p>
+    <p>☐ Turn on your microphone and test your audio.</p>
+    <p style="margin-bottom:0;">☐ Keep recording until the completion page appears.</p>
+  </div>
 
-      <p>
-        Only one problem appears at a time. After advancing, you cannot
-        return to the previous problem.
-      </p>
+  <div class="card yellow">
+    <h3 style="margin-top:0;">For Each Problem</h3>
+    <p style="margin-bottom:0;"><strong>Show it → Say it → Submit it.</strong> Use the whiteboard to show your work, explain your thinking aloud, then type only your final answer.</p>
+  </div>
 
-      <div class="card danger">
-        <h3 style="margin-top: 0;">Start Your Recording First</h3>
-        <p>Before beginning:</p>
-        <p>☐ Start a screen recording.</p>
-        <p>☐ Make sure the full browser window is visible.</p>
-        <p>☐ Turn on your microphone.</p>
-        <p>☐ Test that your voice can be heard.</p>
-        <p style="margin-bottom: 0;">
-          ☐ Keep recording until the completion page appears.
-        </p>
+  <label for="studentName"><strong>First and last name</strong></label>
+  <input class="nameInput" id="studentName" type="text" maxlength="80" autocomplete="name" placeholder="Example: Jordan Martinez">
+  <div class="feedback" id="nameFeedback" role="alert" aria-live="polite"></div>
+  <button class="button" id="startButton" type="button">Generate My Assessment</button>
+</section>
+
+<section class="card hidden" id="assessmentSection">
+  <div class="topbar">
+    <div class="progressOuter" id="progressOuter" role="progressbar" aria-label="Assessment progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="progressInner" id="progressBar"></div>
+    </div>
+    <div class="stats" id="problemStats"></div>
+  </div>
+  <p><strong>Assessment Code:</strong> <span id="assessmentCode"></span></p>
+
+  <div class="assessmentLayout">
+    <div id="problemContainer"></div>
+
+    <section class="card stickyWork" aria-labelledby="whiteboardHeading" style="margin-top:0;">
+      <h2 id="whiteboardHeading">Show Your Work</h2>
+      <p class="small">Write here while you explain your thinking aloud. Your work is saved when you submit the problem.</p>
+      <div class="toolRow noPrint">
+        <button class="button light" id="penButton" type="button">Pen</button>
+        <button class="button light" id="eraserButton" type="button">Eraser</button>
+        <button class="button light" id="undoButton" type="button">Undo</button>
+        <button class="button dangerButton" id="clearButton" type="button">Clear</button>
+        <label for="penColor">Color</label><input id="penColor" type="color" value="#0f2d44" aria-label="Choose pen color">
+        <label for="lineWidth">Width</label>
+        <select id="lineWidth"><option value="2">Thin</option><option value="4" selected>Medium</option><option value="7">Thick</option></select>
       </div>
-
-      <div class="card yellow">
-        <h3 style="margin-top: 0;">Assessment Conditions</h3>
-        <p>This activity does not provide:</p>
-        <p>☐ Hints or worked examples</p>
-        <p>☐ Correctness feedback</p>
-        <p>☐ Answer checking</p>
-        <p style="margin-bottom: 0;">
-          ☐ Access to previous problems after advancing
-        </p>
-      </div>
-
-      <label for="studentName">
-        <strong>First and last name</strong>
-      </label>
-
-      <input
-        class="nameInput"
-        id="studentName"
-        type="text"
-        maxlength="80"
-        autocomplete="name"
-        placeholder="Example: Jordan Martinez"
-      >
-
-      <div
-        class="feedback"
-        id="nameFeedback"
-        role="alert"
-        aria-live="polite"
-      ></div>
-
-      <button class="button" id="startButton" type="button">
-        Generate My Assessment
-      </button>
-    </section>
-
-    <section class="card hidden" id="assessmentSection">
-      <div class="topbar">
-        <div
-          class="progressOuter"
-          id="progressOuter"
-          role="progressbar"
-          aria-label="Assessment progress"
-          aria-valuemin="0"
-          aria-valuemax="100"
-          aria-valuenow="0"
-        >
-          <div class="progressInner" id="progressBar"></div>
-        </div>
-
-        <div class="stats" id="problemStats"></div>
-      </div>
-
-      <p>
-        <strong>Assessment Code:</strong>
-        <span id="assessmentCode"></span>
-      </p>
-
-      <div id="problemContainer"></div>
-
-      <section class="card" aria-labelledby="whiteboardHeading">
-        <h2 id="whiteboardHeading">On-Screen Whiteboard</h2>
-
-        <p>
-          Show your work here while explaining your reasoning aloud.
-          Your whiteboard will clear when you advance.
-        </p>
-
-        <div class="toolRow noPrint">
-          <button class="button light" id="penButton" type="button">
-            Pen
-          </button>
-
-          <button class="button light" id="eraserButton" type="button">
-            Eraser
-          </button>
-
-          <button class="button light" id="undoButton" type="button">
-            Undo
-          </button>
-
-          <button
-            class="button dangerButton"
-            id="clearButton"
-            type="button"
-          >
-            Clear Whiteboard
-          </button>
-
-          <label for="penColor">Color</label>
-
-          <input
-            id="penColor"
-            type="color"
-            value="#0f2d44"
-            aria-label="Choose pen color"
-          >
-
-          <label for="lineWidth">Line width</label>
-
-          <select id="lineWidth">
-            <option value="2">Thin</option>
-            <option value="4" selected>Medium</option>
-            <option value="7">Thick</option>
-          </select>
-        </div>
-
-        <div class="whiteboardFrame">
-          <canvas
-            id="whiteboard"
-            aria-label="Drawing whiteboard for showing mathematical work"
-          ></canvas>
-        </div>
-
-        <div class="calculatorBox">
-          <div>
-            <strong>Calculator:</strong>
-            Use the scientific calculator only when it is helpful.
-          </div>
-
-          <a
-            class="button secondary"
-            href="https://www.desmos.com/scientific"
-            target="_blank"
-            rel="noopener"
-          >
-            Open Desmos Scientific Calculator
-          </a>
-        </div>
-      </section>
-
-      <div
-        class="feedback"
-        id="problemFeedback"
-        role="alert"
-        aria-live="polite"
-      ></div>
-
-      <div class="navigation">
-        <button class="button" id="nextButton" type="button">
-          Submit Response and Continue
-        </button>
-      </div>
-    </section>
-
-    <section class="card green hidden" id="completionSection">
-      <div class="certificate">
-        <p style="margin: 0; color: #2f80a8; font-weight: bold;">
-          GEOMETRY | UNIT 1 ASSESSMENT
-        </p>
-
-        <h2>Assessment Completion Certificate</h2>
-
-        <p>This certificate confirms that</p>
-
-        <div class="certificateName" id="certificateName"></div>
-
-        <p>
-          completed all six randomized Unit 1 assessment problems.
-        </p>
-
-        <div class="certificateGrid">
-          <div class="certificateItem">
-            <strong>Completion Date</strong><br>
-            <span id="completionDate"></span>
-          </div>
-
-          <div class="certificateItem">
-            <strong>Problems Completed</strong><br>
-            6 of 6
-          </div>
-
-          <div class="certificateItem">
-            <strong>Assessment Code</strong><br>
-            <span id="certificateCode"></span>
-          </div>
-
-          <div class="certificateItem">
-            <strong>Submission</strong><br>
-            Screen recording required
-          </div>
-        </div>
-
-        <p><strong>Verification Code</strong></p>
-
-        <div
-          class="verification"
-          id="verificationCode"
-        ></div>
-
-        <p style="margin-top: 22px;">
-          This certificate confirms completion only. The teacher will
-          evaluate mathematical accuracy and reasoning from the submitted
-          screen recording.
-        </p>
-      </div>
-
-      <div class="card yellow">
-        <h3 style="margin-top: 0;">What to Submit</h3>
-        <p>
-          Submit your complete screen recording in Canvas.
-          You do not need to submit this certificate.
-        </p>
-      </div>
-
-      <h2>Typed Response Summary</h2>
-
-      <p>
-        This summary is provided for review. Your teacher will grade the
-        screen recording, spoken explanations, whiteboard work, and final
-        responses.
-      </p>
-
-      <div id="responseSummary"></div>
-
-      <div class="navigation noPrint">
-        <button
-          class="button secondary"
-          id="restartButton"
-          type="button"
-        >
-          Start a New Attempt
-        </button>
+      <div class="whiteboardFrame"><canvas id="whiteboard" aria-label="Drawing whiteboard for mathematical work"></canvas></div>
+      <div class="calculatorBox">
+        <div><strong>Calculator:</strong> Use when helpful.</div>
+        <a class="button secondary" href="https://www.desmos.com/scientific" target="_blank" rel="noopener">Open Desmos</a>
       </div>
     </section>
   </div>
 
-  <script>
-    "use strict";
+  <div class="feedback" id="problemFeedback" role="alert" aria-live="polite"></div>
+  <div class="navigation"><button class="button" id="nextButton" type="button">Save Response & Continue</button></div>
+</section>
 
-    const week1Generators = [
-      function generateObjectQuestion() {
-        const variants = [
-          {
-            prompt:
-              "Explain the difference between a line, a ray, and a line segment.",
-            fields: [
-              "Definition of a line",
-              "Definition of a ray",
-              "Definition of a line segment"
-            ],
-            explain:
-              "Describe the number of endpoints and how each object continues."
-          },
-          {
-            prompt:
-              "A geometric figure has one endpoint and continues forever in one direction. Identify the figure and explain how it differs from a line segment.",
-            fields: [
-              "Name of the figure",
-              "Difference from a line segment"
-            ],
-            explain:
-              "Use precise vocabulary about endpoints."
-          }
-        ];
+<section class="card green hidden" id="completionSection">
+  <div class="certificate">
+    <p style="margin:0;color:#2f80a8;font-weight:bold;">GEOMETRY | UNIT 1 ASSESSMENT</p>
+    <h2>Assessment Complete</h2>
+    <p>This confirms that</p>
+    <div class="certificateName" id="certificateName"></div>
+    <p>completed all six randomized Unit 1 assessment problems.</p>
+    <div class="certificateGrid">
+      <div class="certificateItem"><strong>Completion Date</strong><br><span id="completionDate"></span></div>
+      <div class="certificateItem"><strong>Problems Completed</strong><br>6 of 6</div>
+      <div class="certificateItem"><strong>Assessment Code</strong><br><span id="certificateCode"></span></div>
+      <div class="certificateItem"><strong>Submission</strong><br>Screen recording required</div>
+    </div>
+    <p><strong>Verification Code</strong></p>
+    <div class="verification" id="verificationCode"></div>
+  </div>
+  <div class="card yellow">
+    <h3 style="margin-top:0;">What to Submit</h3>
+    <p style="margin-bottom:0;">Stop your recording and submit the complete screen recording in Canvas. Your teacher will evaluate mathematical accuracy and your spoken reasoning.</p>
+  </div>
+  <h2>Response Summary</h2>
+  <div id="responseSummary"></div>
+  <div class="navigation noPrint"><button class="button secondary" id="restartButton" type="button">Start a New Attempt</button></div>
+</section>
+</div>
 
-        return choose(variants);
-      },
+<script>
+"use strict";
 
-      function generateAngleQuestion() {
-        const acute = randomInt(20, 79);
-        const obtuse = randomInt(101, 169);
+function choose(a) { return a[Math.floor(Math.random()*a.length)]; }
+function randomInt(a,b) { return Math.floor(Math.random()*(b-a+1))+a; }
+function nonzeroInt(a,b) { let v=0; while(v===0) v=randomInt(a,b); return v; }
+function formatNumber(v) { return Number(v.toFixed(2)).toString(); }
+function signed(v) { return v>=0 ? `+ ${v}` : `− ${Math.abs(v)}`; }
+function pointText(p) { return `(${p[0]}, ${p[1]})`; }
+function generateTriangle() {
+  const pts=[];
+  while(pts.length<3) {
+    const p=[nonzeroInt(-6,6),nonzeroInt(-6,6)];
+    if(!pts.some(([x,y])=>x===p[0]&&y===p[1])) pts.push(p);
+  }
+  return pts;
+}
+function q(prompt, finalLabel, talk, teacherData={}) {
+  return {prompt, finalLabel, talk, teacherData};
+}
 
-        return {
-          prompt:
-            `Classify each angle: ${acute}°, 90°, ${obtuse}°, and 180°.`,
-          fields: [
-            `Classification of ${acute}°`,
-            "Classification of 90°",
-            `Classification of ${obtuse}°`,
-            "Classification of 180°"
-          ],
-          explain:
-            "Explain the measurement rule used for each angle type."
-        };
-      },
+const week1Generators = [
+  () => choose([
+    q("A geometric figure has one endpoint and continues forever in one direction. Identify the figure.",
+      "Final answer", "Name the figure, then explain how it differs from a line and a line segment."),
+    q("A geometric figure extends forever in both directions and has no endpoints. Identify the figure.",
+      "Final answer", "Name the figure, then compare its endpoints with a ray and a line segment.")
+  ]),
+  () => {
+    const acute=randomInt(20,79), obtuse=randomInt(101,169);
+    return q(`Classify these four angles: ${acute}°, 90°, ${obtuse}°, and 180°.`,
+      "Final classifications", "State each classification and explain the measurement rule that supports it.");
+  },
+  () => choose([
+    q("Two lines lie in different planes and never intersect. What is their relationship?",
+      "Final answer", "Identify the relationship and explain why the lines are not parallel."),
+    q("Two coplanar lines never intersect. What is their relationship?",
+      "Final answer", "Identify the relationship and explain how coplanar helps you decide.")
+  ]),
+  () => q("Points A, B, and C lie on the same straight path. What vocabulary word describes A, B, and C?",
+    "Final answer", "State the term and explain what it means.")
+];
 
-      function generateLineRelationshipQuestion() {
-        const variants = [
-          {
-            prompt:
-              "Explain the difference between parallel lines, perpendicular lines, and skew lines.",
-            fields: [
-              "Parallel lines",
-              "Perpendicular lines",
-              "Skew lines"
-            ],
-            explain:
-              "Include whether the lines intersect and whether they are coplanar."
-          },
-          {
-            prompt:
-              "Two lines lie in different planes and never intersect. Identify their relationship. Then explain why they are not parallel.",
-            fields: [
-              "Line relationship",
-              "Why they are not parallel"
-            ],
-            explain:
-              "Use the words coplanar or noncoplanar."
-          }
-        ];
+const week2Generators = [
+  () => {
+    const feet=randomInt(9,24);
+    return q(`A hallway is ${feet} feet long. Convert the length to inches and yards.`,
+      "Final answer", "Show both conversions and explain the conversion factors you used.",
+      {expected:`${feet*12} inches; ${formatNumber(feet/3)} yards`});
+  },
+  () => {
+    const km=randomInt(15,48)/10;
+    return q(`A path is ${formatNumber(km)} kilometers long. Convert the distance to meters.`,
+      "Final answer", "Show the conversion and explain why meters or kilometers is a sensible unit here.",
+      {expected:`${formatNumber(km*1000)} meters`});
+  },
+  () => {
+    const s=randomInt(2,6), l=randomInt(5,10), w=randomInt(3,7);
+    return q(`A blueprint uses the scale 1 cm = ${s} meters. A room is ${l} cm long and ${w} cm wide on the blueprint. Find the actual dimensions and perimeter.`,
+      "Final answer", "Show how you applied the scale, then explain how you found the perimeter.",
+      {expected:`${l*s} m by ${w*s} m; perimeter ${2*((l*s)+(w*s))} m`});
+  },
+  () => {
+    const m=randomInt(35,95);
+    return q(`A board is recorded as ${m} centimeters to the nearest centimeter. Find the greatest possible error and the interval of possible actual lengths.`,
+      "Final answer", "Explain why the greatest possible error is half the rounding unit and why the upper boundary is not included.",
+      {expected:`0.5 cm; ${m-.5} ≤ L < ${m+.5}`});
+  },
+  () => {
+    const actual=randomInt(8,20)*10, diff=randomInt(4,12);
+    const est=Math.random()<.5?actual-diff:actual+diff;
+    return q(`A student estimates a distance as ${est} feet. The actual distance is ${actual} feet. Find the percent error.`,
+      "Final answer", "Show the absolute error and percent-error calculation. Explain why the actual value is the denominator.",
+      {expected:`${diff} feet absolute error; ${formatNumber(diff/actual*100)}%`});
+  }
+];
 
-        return choose(variants);
-      },
-
-      function generateCollinearQuestion() {
-        return {
-          prompt:
-            "Points A, B, and C lie on the same straight path. Points A, B, C, and D lie on the same flat surface. Identify the relationship among A, B, and C and the relationship among A, B, C, and D.",
-          fields: [
-            "Relationship among A, B, and C",
-            "Relationship among A, B, C, and D"
-          ],
-          explain:
-            "Define both vocabulary terms in your explanation."
-        };
-      }
+const week3Generators = [
+  () => {
+    const p=generateTriangle(), dx=nonzeroInt(-5,5), dy=nonzeroInt(-5,5);
+    return q(`Triangle ABC has A${pointText(p[0])}, B${pointText(p[1])}, and C${pointText(p[2])}. Translate it using (x, y) → (x ${signed(dx)}, y ${signed(dy)}).`,
+      "Coordinates of A′, B′, and C′", "Apply the rule to each vertex and explain what changed in the x- and y-coordinates.",
+      {expected:p.map(([x,y])=>`(${x+dx}, ${y+dy})`).join("; ")});
+  },
+  () => {
+    const p=generateTriangle(), xAxis=Math.random()<.5, axis=xAxis?"x-axis":"y-axis";
+    return q(`Triangle ABC has A${pointText(p[0])}, B${pointText(p[1])}, and C${pointText(p[2])}. Reflect it over the ${axis}.`,
+      "Coordinates of A′, B′, and C′", `State the reflection rule for the ${axis} and apply it to each vertex.`,
+      {expected:p.map(([x,y])=>xAxis?`(${x}, ${-y})`:`(${-x}, ${y})`).join("; ")});
+  },
+  () => {
+    const p=generateTriangle();
+    const rots=[
+      {name:"90° counterclockwise", rule:([x,y])=>[-y,x], text:"(x, y) → (−y, x)"},
+      {name:"180°", rule:([x,y])=>[-x,-y], text:"(x, y) → (−x, −y)"},
+      {name:"90° clockwise", rule:([x,y])=>[y,-x], text:"(x, y) → (y, −x)"}
     ];
-
-    const week2Generators = [
-      function generateCustomaryConversion() {
-        const feet = randomInt(9, 24);
-        const inches = feet * 12;
-        const yards = feet / 3;
-
-        return {
-          prompt:
-            `A hallway is ${feet} feet long. Convert the length to inches and yards.`,
-          fields: [
-            "Length in inches",
-            "Length in yards"
-          ],
-          explain:
-            "Explain the conversion factors you used and which unit is most appropriate for describing the hallway.",
-          teacherData: {
-            expected: `${inches} inches; ${formatNumber(yards)} yards`
-          }
-        };
-      },
-
-      function generateMetricConversion() {
-        const tenths = randomInt(15, 48);
-        const kilometers = tenths / 10;
-        const meters = kilometers * 1000;
-
-        return {
-          prompt:
-            `A path is ${formatNumber(kilometers)} kilometers long. Convert the distance to meters.`,
-          fields: [
-            "Distance in meters",
-            "Most appropriate unit for the situation"
-          ],
-          explain:
-            "Explain why kilometers may be more useful than centimeters for this situation.",
-          teacherData: {
-            expected: `${formatNumber(meters)} meters`
-          }
-        };
-      },
-
-      function generateScaleDrawing() {
-        const scale = randomInt(2, 6);
-        const drawingLength = randomInt(5, 10);
-        const drawingWidth = randomInt(3, 7);
-
-        return {
-          prompt:
-            `A blueprint uses the scale 1 cm = ${scale} meters. A room is ${drawingLength} cm long and ${drawingWidth} cm wide on the blueprint. Find the actual dimensions and actual perimeter.`,
-          fields: [
-            "Actual length",
-            "Actual width",
-            "Actual perimeter"
-          ],
-          explain:
-            "Explain how the scale was applied.",
-          teacherData: {
-            expected:
-              `${drawingLength * scale} m by ${drawingWidth * scale} m; perimeter ${2 * ((drawingLength * scale) + (drawingWidth * scale))} m`
-          }
-        };
-      },
-
-      function generateGreatestError() {
-        const measurement = randomInt(35, 95);
-
-        return {
-          prompt:
-            `A board is recorded as ${measurement} centimeters to the nearest centimeter. Find the greatest possible error and write the interval of possible actual lengths.`,
-          fields: [
-            "Greatest possible error",
-            "Lower boundary",
-            "Upper boundary",
-            "Complete interval"
-          ],
-          explain:
-            "Explain why the upper boundary is not included.",
-          teacherData: {
-            expected:
-              `0.5 cm; ${measurement - 0.5} ≤ L < ${measurement + 0.5}`
-          }
-        };
-      },
-
-      function generatePercentError() {
-        const actual = randomInt(8, 20) * 10;
-        const difference = randomInt(4, 12);
-        const estimate =
-          Math.random() < 0.5
-            ? actual - difference
-            : actual + difference;
-
-        const percent =
-          Math.abs(estimate - actual) / actual * 100;
-
-        return {
-          prompt:
-            `A student estimates a distance as ${estimate} feet. The actual distance is ${actual} feet. Find the percent error.`,
-          fields: [
-            "Absolute error",
-            "Percent error"
-          ],
-          explain:
-            "Explain why the actual value is used in the denominator and whether the estimate seems reasonable.",
-          teacherData: {
-            expected:
-              `${difference} feet; ${formatNumber(percent)}%`
-          }
-        };
-      }
+    const r=choose(rots);
+    return q(`Triangle ABC has A${pointText(p[0])}, B${pointText(p[1])}, and C${pointText(p[2])}. Rotate it ${r.name} about the origin.`,
+      "Coordinates of A′, B′, and C′", "State the rotation rule, apply it to each vertex, and explain how you know the rule is correct.",
+      {expected:`${p.map(r.rule).map(pointText).join("; ")}; rule ${r.text}`});
+  },
+  () => {
+    const x=nonzeroInt(-6,6), y=nonzeroInt(-6,6);
+    const ts=[
+      {name:"reflection over the y-axis", image:[-x,y], rule:"(x, y) → (−x, y)"},
+      {name:"reflection over the x-axis", image:[x,-y], rule:"(x, y) → (x, −y)"},
+      {name:"180° rotation about the origin", image:[-x,-y], rule:"(x, y) → (−x, −y)"}
     ];
-
-    const week3Generators = [
-      function generateTranslation() {
-        const points = generateTriangle();
-        const dx = nonzeroInt(-5, 5);
-        const dy = nonzeroInt(-5, 5);
-
-        return {
-          prompt:
-            `Triangle ABC has A${pointText(points[0])}, B${pointText(points[1])}, and C${pointText(points[2])}. Translate the triangle using the rule (x, y) → (x ${signed(dx)}, y ${signed(dy)}).`,
-          fields: [
-            "Coordinates of A′",
-            "Coordinates of B′",
-            "Coordinates of C′"
-          ],
-          explain:
-            "Explain how the x- and y-coordinates changed.",
-          teacherData: {
-            expected: points
-              .map(([x, y]) => `(${x + dx}, ${y + dy})`)
-              .join("; ")
-          }
-        };
-      },
-
-      function generateReflection() {
-        const points = generateTriangle();
-        const overXAxis = Math.random() < 0.5;
-        const axis = overXAxis ? "x-axis" : "y-axis";
-
-        return {
-          prompt:
-            `Triangle ABC has A${pointText(points[0])}, B${pointText(points[1])}, and C${pointText(points[2])}. Reflect the triangle over the ${axis}.`,
-          fields: [
-            "Coordinates of A′",
-            "Coordinates of B′",
-            "Coordinates of C′"
-          ],
-          explain:
-            `State the coordinate rule for a reflection over the ${axis}.`,
-          teacherData: {
-            expected: points
-              .map(([x, y]) =>
-                overXAxis
-                  ? `(${x}, ${-y})`
-                  : `(${-x}, ${y})`
-              )
-              .join("; ")
-          }
-        };
-      },
-
-      function generateRotation() {
-        const points = generateTriangle();
-        const rotations = [
-          {
-            name: "90° counterclockwise",
-            rule: ([x, y]) => [-y, x],
-            text: "(x, y) → (−y, x)"
-          },
-          {
-            name: "180°",
-            rule: ([x, y]) => [-x, -y],
-            text: "(x, y) → (−x, −y)"
-          },
-          {
-            name: "90° clockwise",
-            rule: ([x, y]) => [y, -x],
-            text: "(x, y) → (y, −x)"
-          }
-        ];
-
-        const rotation = choose(rotations);
-
-        return {
-          prompt:
-            `Triangle ABC has A${pointText(points[0])}, B${pointText(points[1])}, and C${pointText(points[2])}. Rotate the triangle ${rotation.name} about the origin.`,
-          fields: [
-            "Coordinates of A′",
-            "Coordinates of B′",
-            "Coordinates of C′"
-          ],
-          explain:
-            "State and explain the coordinate rule used for the rotation.",
-          teacherData: {
-            expected:
-              `${points.map(rotation.rule).map(pointText).join("; ")}; rule ${rotation.text}`
-          }
-        };
-      },
-
-      function generateIdentifyTransformation() {
-        const x = nonzeroInt(-6, 6);
-        const y = nonzeroInt(-6, 6);
-
-        const transformations = [
-          {
-            name: "reflection over the y-axis",
-            image: [-x, y]
-          },
-          {
-            name: "reflection over the x-axis",
-            image: [x, -y]
-          },
-          {
-            name: "180° rotation about the origin",
-            image: [-x, -y]
-          }
-        ];
-
-        const transformation = choose(transformations);
-
-        return {
-          prompt:
-            `Point P${pointText([x, y])} maps to P′${pointText(transformation.image)}. Identify the transformation.`,
-          fields: [
-            "Transformation",
-            "Coordinate rule"
-          ],
-          explain:
-            "Explain how the coordinate changes support your answer.",
-          teacherData: {
-            expected: transformation.name
-          }
-        };
-      },
-
-      function generateSymmetry() {
-        return {
-          prompt:
-            "Describe two different rigid transformations that map a square onto itself.",
-          fields: [
-            "First transformation",
-            "Second transformation"
-          ],
-          explain:
-            "Include the center or line of transformation and explain why the image coincides with the original square."
-        };
-      }
-    ];
-
-    let studentName = "";
-    let generatedProblems = [];
-    let responses = [];
-    let currentProblemIndex = 0;
-    let assessmentCode = "";
-
-    const introSection =
-      document.getElementById("introSection");
-    const assessmentSection =
-      document.getElementById("assessmentSection");
-    const completionSection =
-      document.getElementById("completionSection");
-
-    const studentNameInput =
-      document.getElementById("studentName");
-    const nameFeedback =
-      document.getElementById("nameFeedback");
-    const startButton =
-      document.getElementById("startButton");
-
-    const progressBar =
-      document.getElementById("progressBar");
-    const progressOuter =
-      document.getElementById("progressOuter");
-    const problemStats =
-      document.getElementById("problemStats");
-    const assessmentCodeDisplay =
-      document.getElementById("assessmentCode");
-    const problemContainer =
-      document.getElementById("problemContainer");
-    const problemFeedback =
-      document.getElementById("problemFeedback");
-    const nextButton =
-      document.getElementById("nextButton");
-
-    const certificateName =
-      document.getElementById("certificateName");
-    const completionDate =
-      document.getElementById("completionDate");
-    const certificateCode =
-      document.getElementById("certificateCode");
-    const verificationCode =
-      document.getElementById("verificationCode");
-    const responseSummary =
-      document.getElementById("responseSummary");
-    const restartButton =
-      document.getElementById("restartButton");
-
-    const canvas =
-      document.getElementById("whiteboard");
-    const context =
-      canvas.getContext("2d");
-
-    let drawing = false;
-    let erasing = false;
-    let lastPoint = null;
-    let undoStack = [];
-
-    function choose(array) {
-      return array[
-        Math.floor(Math.random() * array.length)
-      ];
-    }
-
-    function randomInt(minimum, maximum) {
-      return Math.floor(
-        Math.random() * (maximum - minimum + 1)
-      ) + minimum;
-    }
-
-    function nonzeroInt(minimum, maximum) {
-      let value = 0;
-
-      while (value === 0) {
-        value = randomInt(minimum, maximum);
-      }
-
-      return value;
-    }
-
-    function formatNumber(value) {
-      return Number(value.toFixed(2)).toString();
-    }
-
-    function signed(value) {
-      return value >= 0 ? `+ ${value}` : `− ${Math.abs(value)}`;
-    }
-
-    function pointText(point) {
-      return `(${point[0]}, ${point[1]})`;
-    }
-
-    function generateTriangle() {
-      const points = [];
-
-      while (points.length < 3) {
-        const point = [
-          nonzeroInt(-6, 6),
-          nonzeroInt(-6, 6)
-        ];
-
-        if (
-          !points.some(
-            ([x, y]) =>
-              x === point[0] && y === point[1]
-          )
-        ) {
-          points.push(point);
-        }
-      }
-
-      return points;
-    }
-
-    function pickTwo(generators) {
-      const shuffled = [...generators];
-
-      for (
-        let index = shuffled.length - 1;
-        index > 0;
-        index -= 1
-      ) {
-        const randomIndex =
-          Math.floor(Math.random() * (index + 1));
-
-        [shuffled[index], shuffled[randomIndex]] =
-          [shuffled[randomIndex], shuffled[index]];
-      }
-
-      return shuffled.slice(0, 2).map(
-        (generator) => generator()
-      );
-    }
-
-    function normalizeName(value) {
-      return value.trim().replace(/\s+/g, " ");
-    }
-
-    function validFullName(value) {
-      const parts = normalizeName(value).split(" ");
-
-      return (
-        parts.length >= 2 &&
-        parts.every((part) => part.length >= 2)
-      );
-    }
-
-    function createAssessmentCode(name) {
-      const initials = name
-        .split(" ")
-        .map((part) => part[0])
-        .join("")
-        .toUpperCase()
-        .slice(0, 4);
-
-      const randomPart =
-        randomInt(100000, 999999);
-
-      return `GEO-U1-${initials}-${randomPart}`;
-    }
-
-    function startAssessment() {
-      const enteredName =
-        normalizeName(studentNameInput.value);
-
-      if (!validFullName(enteredName)) {
-        nameFeedback.textContent =
-          "Enter both your first and last name before beginning.";
-        studentNameInput.focus();
-        return;
-      }
-
-      studentName = enteredName;
-      assessmentCode =
-        createAssessmentCode(studentName);
-
-      generatedProblems = [
-        ...pickTwo(week1Generators),
-        ...pickTwo(week2Generators),
-        ...pickTwo(week3Generators)
-      ];
-
-      responses = [];
-      currentProblemIndex = 0;
-
-      introSection.classList.add("hidden");
-      assessmentSection.classList.remove("hidden");
-
-      assessmentCodeDisplay.textContent =
-        assessmentCode;
-
-      renderProblem();
-      resizeWhiteboard();
-      clearWhiteboard(false);
-
-      window.addEventListener(
-        "beforeunload",
-        preventAccidentalExit
-      );
-    }
-
-    function preventAccidentalExit(event) {
-      if (!completionSection.classList.contains("hidden")) {
-        return;
-      }
-
-      event.preventDefault();
-      event.returnValue = "";
-    }
-
-    function renderProblem() {
-      const problem =
-        generatedProblems[currentProblemIndex];
-
-      problemContainer.innerHTML = "";
-      problemFeedback.textContent = "";
-
-      const badge = document.createElement("div");
-      const heading = document.createElement("h2");
-      const prompt = document.createElement("div");
-      const directions = document.createElement("div");
-      const answerGrid = document.createElement("div");
-      const recordingPrompt =
-        document.createElement("div");
-
-      badge.className = "badge";
-      badge.textContent =
-        `Problem ${currentProblemIndex + 1} of ${generatedProblems.length}`;
-
-      heading.textContent =
-        currentProblemIndex < 2
-          ? "Geometry Foundations"
-          : currentProblemIndex < 4
-            ? "Measurement and Units"
-            : "Transformations";
-
-      prompt.className = "questionPrompt";
-      prompt.textContent = problem.prompt;
-
-      directions.className = "directionsBox";
-      directions.innerHTML =
-        `<strong>Explain aloud:</strong> ${escapeHtml(problem.explain)}`;
-
-      answerGrid.className = "answerGrid";
-
-      problem.fields.forEach((field, fieldIndex) => {
-        const wrapper =
-          document.createElement("div");
-        const label =
-          document.createElement("label");
-        const input =
-          document.createElement("input");
-
-        wrapper.className = "answerField";
-
-        label.htmlFor =
-          `answer-${fieldIndex}`;
-        label.textContent = field;
-
-        input.className = "answerInput";
-        input.id = `answer-${fieldIndex}`;
-        input.type = "text";
-        input.autocomplete = "off";
-
-        wrapper.appendChild(label);
-        wrapper.appendChild(input);
-        answerGrid.appendChild(wrapper);
-      });
-
-      recordingPrompt.className =
-        "recordingPrompt";
-
-      recordingPrompt.innerHTML =
-        "<strong>Recording reminder:</strong> Read or summarize the problem, show your work on the whiteboard, state your final answer, and explain why it makes sense.";
-
-      problemContainer.appendChild(badge);
-      problemContainer.appendChild(heading);
-      problemContainer.appendChild(prompt);
-      problemContainer.appendChild(directions);
-      problemContainer.appendChild(answerGrid);
-      problemContainer.appendChild(recordingPrompt);
-
-      nextButton.textContent =
-        currentProblemIndex ===
-        generatedProblems.length - 1
-          ? "Submit Final Response"
-          : "Submit Response and Continue";
-
-      updateProgress();
-      clearWhiteboard(false);
-
-      window.scrollTo({
-        top: assessmentSection.offsetTop - 10,
-        behavior: "smooth"
-      });
-    }
-
-    function escapeHtml(value) {
-      const element =
-        document.createElement("div");
-
-      element.textContent = value;
-      return element.innerHTML;
-    }
-
-    function updateProgress() {
-      const percent =
-        Math.round(
-          currentProblemIndex /
-          generatedProblems.length *
-          100
-        );
-
-      progressBar.style.width = `${percent}%`;
-      progressOuter.setAttribute(
-        "aria-valuenow",
-        String(percent)
-      );
-
-      problemStats.textContent =
-        `Problem ${currentProblemIndex + 1} of ${generatedProblems.length}`;
-    }
-
-    function submitCurrentResponse() {
-      const problem =
-        generatedProblems[currentProblemIndex];
-
-      const inputs = [
-        ...problemContainer.querySelectorAll(
-          ".answerInput"
-        )
-      ];
-
-      const answers =
-        inputs.map((input) => input.value.trim());
-
-      if (
-        answers.some(
-          (answer) => answer.length === 0
-        )
-      ) {
-        problemFeedback.textContent =
-          "Complete every typed response field before continuing.";
-
-        const firstEmpty =
-          inputs.find(
-            (input) =>
-              input.value.trim().length === 0
-          );
-
-        if (firstEmpty) {
-          firstEmpty.focus();
-        }
-
-        return;
-      }
-
-      responses.push({
-        problem: problem.prompt,
-        fields: problem.fields,
-        answers: answers,
-        explanationPrompt: problem.explain
-      });
-
-      currentProblemIndex += 1;
-
-      if (
-        currentProblemIndex <
-        generatedProblems.length
-      ) {
-        renderProblem();
-        return;
-      }
-
-      showCompletion();
-    }
-
-    function showCompletion() {
-      assessmentSection.classList.add("hidden");
-      completionSection.classList.remove("hidden");
-
-      const now = new Date();
-
-      certificateName.textContent =
-        studentName;
-
-      completionDate.textContent =
-        now.toLocaleDateString("en-US", {
-          year: "numeric",
-          month: "long",
-          day: "numeric"
-        });
-
-      certificateCode.textContent =
-        assessmentCode;
-
-      verificationCode.textContent =
-        createVerificationCode(
-          studentName,
-          assessmentCode,
-          now
-        );
-
-      renderResponseSummary();
-
-      progressBar.style.width = "100%";
-      progressOuter.setAttribute(
-        "aria-valuenow",
-        "100"
-      );
-
-      window.removeEventListener(
-        "beforeunload",
-        preventAccidentalExit
-      );
-
-      window.scrollTo({
-        top: completionSection.offsetTop - 10,
-        behavior: "smooth"
-      });
-    }
-
-    function createVerificationCode(
-      name,
-      code,
-      date
-    ) {
-      const datePart = [
-        date.getFullYear(),
-        String(
-          date.getMonth() + 1
-        ).padStart(2, "0"),
-        String(
-          date.getDate()
-        ).padStart(2, "0")
-      ].join("");
-
-      const source =
-        `${name.toUpperCase()}|${code}|${datePart}|6`;
-
-      let hash = 2166136261;
-
-      for (
-        let index = 0;
-        index < source.length;
-        index += 1
-      ) {
-        hash ^= source.charCodeAt(index);
-        hash = Math.imul(
-          hash,
-          16777619
-        );
-      }
-
-      const hashPart =
-        (hash >>> 0)
-          .toString(36)
-          .toUpperCase()
-          .padStart(7, "0")
-          .slice(0, 7);
-
-      return `GEO-U1-${datePart}-${hashPart}`;
-    }
-
-    function renderResponseSummary() {
-      responseSummary.innerHTML = "";
-
-      responses.forEach(
-        (response, responseIndex) => {
-          const wrapper =
-            document.createElement("div");
-          const heading =
-            document.createElement("h3");
-          const prompt =
-            document.createElement("p");
-
-          wrapper.className =
-            "summaryProblem";
-
-          heading.textContent =
-            `Problem ${responseIndex + 1}`;
-
-          prompt.innerHTML =
-            `<strong>Prompt:</strong> ${escapeHtml(response.problem)}`;
-
-          wrapper.appendChild(heading);
-          wrapper.appendChild(prompt);
-
-          response.fields.forEach(
-            (field, fieldIndex) => {
-              const answer =
-                document.createElement("p");
-
-              answer.innerHTML =
-                `<strong>${escapeHtml(field)}:</strong> ${escapeHtml(response.answers[fieldIndex])}`;
-
-              wrapper.appendChild(answer);
-            }
-          );
-
-          responseSummary.appendChild(
-            wrapper
-          );
-        }
-      );
-    }
-
-    function resizeWhiteboard() {
-      const displayWidth =
-        canvas.clientWidth;
-      const displayHeight =
-        canvas.clientHeight;
-      const ratio =
-        window.devicePixelRatio || 1;
-
-      canvas.width =
-        Math.floor(displayWidth * ratio);
-      canvas.height =
-        Math.floor(displayHeight * ratio);
-
-      context.setTransform(
-        ratio,
-        0,
-        0,
-        ratio,
-        0,
-        0
-      );
-
-      context.lineCap = "round";
-      context.lineJoin = "round";
-    }
-
-    function getCanvasPoint(event) {
-      const rectangle =
-        canvas.getBoundingClientRect();
-
-      return {
-        x: event.clientX - rectangle.left,
-        y: event.clientY - rectangle.top
-      };
-    }
-
-    function saveUndoState() {
-      undoStack.push(
-        canvas.toDataURL()
-      );
-
-      if (undoStack.length > 20) {
-        undoStack.shift();
-      }
-    }
-
-    function startDrawing(event) {
-      event.preventDefault();
-      saveUndoState();
-
-      drawing = true;
-      lastPoint =
-        getCanvasPoint(event);
-
-      canvas.setPointerCapture(
-        event.pointerId
-      );
-    }
-
-    function draw(event) {
-      if (!drawing) {
-        return;
-      }
-
-      event.preventDefault();
-
-      const point =
-        getCanvasPoint(event);
-
-      context.beginPath();
-      context.moveTo(
-        lastPoint.x,
-        lastPoint.y
-      );
-      context.lineTo(
-        point.x,
-        point.y
-      );
-
-      context.strokeStyle =
-        erasing
-          ? "#ffffff"
-          : document.getElementById(
-              "penColor"
-            ).value;
-
-      context.lineWidth =
-        erasing
-          ? 24
-          : Number(
-              document.getElementById(
-                "lineWidth"
-              ).value
-            );
-
-      context.stroke();
-
-      lastPoint = point;
-    }
-
-    function stopDrawing(event) {
-      if (!drawing) {
-        return;
-      }
-
-      drawing = false;
-      lastPoint = null;
-
-      if (
-        canvas.hasPointerCapture(
-          event.pointerId
-        )
-      ) {
-        canvas.releasePointerCapture(
-          event.pointerId
-        );
-      }
-    }
-
-    function clearWhiteboard(
-      saveState = true
-    ) {
-      if (saveState) {
-        saveUndoState();
-      }
-
-      context.clearRect(
-        0,
-        0,
-        canvas.clientWidth,
-        canvas.clientHeight
-      );
-    }
-
-    function undoWhiteboard() {
-      if (undoStack.length === 0) {
-        return;
-      }
-
-      const imageData =
-        undoStack.pop();
-      const image =
-        new Image();
-
-      image.onload = function () {
-        context.clearRect(
-          0,
-          0,
-          canvas.clientWidth,
-          canvas.clientHeight
-        );
-
-        context.drawImage(
-          image,
-          0,
-          0,
-          canvas.clientWidth,
-          canvas.clientHeight
-        );
-      };
-
-      image.src = imageData;
-    }
-
-    canvas.addEventListener(
-      "pointerdown",
-      startDrawing
-    );
-
-    canvas.addEventListener(
-      "pointermove",
-      draw
-    );
-
-    canvas.addEventListener(
-      "pointerup",
-      stopDrawing
-    );
-
-    canvas.addEventListener(
-      "pointercancel",
-      stopDrawing
-    );
-
-    document.getElementById(
-      "penButton"
-    ).addEventListener(
-      "click",
-      () => {
-        erasing = false;
-      }
-    );
-
-    document.getElementById(
-      "eraserButton"
-    ).addEventListener(
-      "click",
-      () => {
-        erasing = true;
-      }
-    );
-
-    document.getElementById(
-      "undoButton"
-    ).addEventListener(
-      "click",
-      undoWhiteboard
-    );
-
-    document.getElementById(
-      "clearButton"
-    ).addEventListener(
-      "click",
-      () => {
-        const confirmed =
-          window.confirm(
-            "Clear all work from the whiteboard?"
-          );
-
-        if (confirmed) {
-          clearWhiteboard(true);
-        }
-      }
-    );
-
-    startButton.addEventListener(
-      "click",
-      startAssessment
-    );
-
-    studentNameInput.addEventListener(
-      "keydown",
-      (event) => {
-        if (event.key === "Enter") {
-          startAssessment();
-        }
-      }
-    );
-
-    nextButton.addEventListener(
-      "click",
-      submitCurrentResponse
-    );
-
-    restartButton.addEventListener(
-      "click",
-      () => {
-        window.location.reload();
-      }
-    );
-
-    window.addEventListener(
-      "resize",
-      () => {
-        if (
-          !assessmentSection.classList.contains(
-            "hidden"
-          )
-        ) {
-          resizeWhiteboard();
-          clearWhiteboard(false);
-        }
-      }
-    );
-  </script>
+    const t=choose(ts);
+    return q(`Point P${pointText([x,y])} maps to P′${pointText(t.image)}. Identify the rigid transformation.`,
+      "Transformation and coordinate rule", "Compare the original and image coordinates. Explain how those changes identify the transformation.",
+      {expected:`${t.name}; ${t.rule}`});
+  },
+  () => {
+    const x=nonzeroInt(-5,5), y=nonzeroInt(-5,5);
+    const dx=nonzeroInt(-4,4), dy=nonzeroInt(-4,4);
+    const x1=x+dx, y1=y+dy;
+    const final=[-x1,y1];
+    return q(`Point P${pointText([x,y])} is translated by (x, y) → (x ${signed(dx)}, y ${signed(dy)}), then reflected over the y-axis. Find the final image P″.`,
+      "Coordinates of P″", "Work through the transformations in order. State the intermediate point P′ and explain the y-axis reflection rule.",
+      {expected:`P′(${x1}, ${y1}); P″${pointText(final)}`});
+  }
+];
+
+function pickTwo(gens) {
+  const s=[...gens];
+  for(let i=s.length-1;i>0;i--) {
+    const j=Math.floor(Math.random()*(i+1));
+    [s[i],s[j]]=[s[j],s[i]];
+  }
+  return s.slice(0,2).map(g=>g());
+}
+
+let studentName="", generatedProblems=[], responses=[], currentProblemIndex=0, assessmentCode="";
+let drawing=false, erasing=false, lastPoint=null, undoStack=[];
+
+const introSection=document.getElementById("introSection"),
+ assessmentSection=document.getElementById("assessmentSection"),
+ completionSection=document.getElementById("completionSection"),
+ studentNameInput=document.getElementById("studentName"),
+ nameFeedback=document.getElementById("nameFeedback"),
+ progressBar=document.getElementById("progressBar"),
+ progressOuter=document.getElementById("progressOuter"),
+ problemStats=document.getElementById("problemStats"),
+ assessmentCodeDisplay=document.getElementById("assessmentCode"),
+ problemContainer=document.getElementById("problemContainer"),
+ problemFeedback=document.getElementById("problemFeedback"),
+ nextButton=document.getElementById("nextButton"),
+ responseSummary=document.getElementById("responseSummary"),
+ canvas=document.getElementById("whiteboard"),
+ context=canvas.getContext("2d");
+
+function normalizeName(v) { return v.trim().replace(/\s+/g," "); }
+function validFullName(v) { const p=normalizeName(v).split(" "); return p.length>=2&&p.every(x=>x.length>=2); }
+function createAssessmentCode(name) {
+ const initials=name.split(" ").map(p=>p[0]).join("").toUpperCase().slice(0,4);
+ return `GEO-U1-${initials}-${randomInt(100000,999999)}`;
+}
+function startAssessment() {
+ const n=normalizeName(studentNameInput.value);
+ if(!validFullName(n)) { nameFeedback.textContent="Enter both your first and last name before beginning."; studentNameInput.focus(); return; }
+ studentName=n; assessmentCode=createAssessmentCode(n);
+ generatedProblems=[...pickTwo(week1Generators),...pickTwo(week2Generators),...pickTwo(week3Generators)];
+ responses=[]; currentProblemIndex=0;
+ introSection.classList.add("hidden"); assessmentSection.classList.remove("hidden");
+ assessmentCodeDisplay.textContent=assessmentCode;
+ renderProblem(); resizeWhiteboard(); clearWhiteboard(false);
+ window.addEventListener("beforeunload",preventAccidentalExit);
+}
+function preventAccidentalExit(e) { if(!completionSection.classList.contains("hidden")) return; e.preventDefault(); e.returnValue=""; }
+function renderProblem() {
+ const p=generatedProblems[currentProblemIndex];
+ problemContainer.innerHTML=""; problemFeedback.textContent="";
+ const card=document.createElement("section"); card.className="card"; card.style.marginTop="0";
+ const badge=document.createElement("div"); badge.className="badge"; badge.textContent=`Problem ${currentProblemIndex+1} of 6`;
+ const h=document.createElement("h2"); h.textContent=currentProblemIndex<2?"Geometry Foundations":currentProblemIndex<4?"Measurement and Units":"Transformations";
+ const prompt=document.createElement("div"); prompt.className="questionPrompt"; prompt.textContent=p.prompt;
+ const talk=document.createElement("div"); talk.className="talkPrompt"; talk.innerHTML=`<strong>Talk through this:</strong> ${escapeHtml(p.talk)}`;
+ const final=document.createElement("div"); final.className="finalAnswer";
+ const label=document.createElement("label"); label.htmlFor="finalAnswer"; label.textContent=p.finalLabel;
+ const input=document.createElement("textarea"); input.id="finalAnswer"; input.className="answerInput"; input.rows=3; input.placeholder="Type your final answer here.";
+ final.append(label,input);
+ card.append(badge,h,prompt,talk,final);
+ problemContainer.appendChild(card);
+ nextButton.textContent=currentProblemIndex===5?"Submit Final Response":"Save Response & Continue";
+ updateProgress(); clearWhiteboard(false);
+}
+function escapeHtml(v) { const e=document.createElement("div"); e.textContent=v; return e.innerHTML; }
+function updateProgress() {
+ const pct=Math.round(currentProblemIndex/6*100); progressBar.style.width=`${pct}%`;
+ progressOuter.setAttribute("aria-valuenow",String(pct)); problemStats.textContent=`Problem ${currentProblemIndex+1} of 6`;
+}
+function whiteboardImage() {
+ const copy=document.createElement("canvas"); copy.width=canvas.width; copy.height=canvas.height;
+ const c=copy.getContext("2d"); c.fillStyle="#fff"; c.fillRect(0,0,copy.width,copy.height); c.drawImage(canvas,0,0);
+ return copy.toDataURL("image/png");
+}
+function submitCurrentResponse() {
+ const input=document.getElementById("finalAnswer"), answer=input.value.trim();
+ if(!answer) { problemFeedback.textContent="Type your final answer before continuing."; input.focus(); return; }
+ const p=generatedProblems[currentProblemIndex];
+ responses.push({problem:p.prompt, answer, talk:p.talk, work:whiteboardImage(), expected:p.teacherData?.expected||""});
+ currentProblemIndex++;
+ if(currentProblemIndex<6) { renderProblem(); return; }
+ showCompletion();
+}
+function showCompletion() {
+ assessmentSection.classList.add("hidden"); completionSection.classList.remove("hidden");
+ const now=new Date();
+ document.getElementById("certificateName").textContent=studentName;
+ document.getElementById("completionDate").textContent=now.toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"});
+ document.getElementById("certificateCode").textContent=assessmentCode;
+ document.getElementById("verificationCode").textContent=createVerificationCode(studentName,assessmentCode,now);
+ renderResponseSummary();
+ window.removeEventListener("beforeunload",preventAccidentalExit);
+}
+function createVerificationCode(name,code,date) {
+ const d=[date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("");
+ const source=`${name.toUpperCase()}|${code}|${d}|6`; let hash=2166136261;
+ for(let i=0;i<source.length;i++) { hash^=source.charCodeAt(i); hash=Math.imul(hash,16777619); }
+ return `GEO-U1-${d}-${(hash>>>0).toString(36).toUpperCase().padStart(7,"0").slice(0,7)}`;
+}
+function renderResponseSummary() {
+ responseSummary.innerHTML="";
+ responses.forEach((r,i)=>{
+   const w=document.createElement("div"); w.className="summaryProblem";
+   const h=document.createElement("h3"); h.textContent=`Problem ${i+1}`;
+   const p=document.createElement("p"); p.innerHTML=`<strong>Prompt:</strong> ${escapeHtml(r.problem)}`;
+   const a=document.createElement("p"); a.innerHTML=`<strong>Final answer:</strong> ${escapeHtml(r.answer)}`;
+   const t=document.createElement("p"); t.innerHTML=`<strong>Spoken-explanation prompt:</strong> ${escapeHtml(r.talk)}`;
+   const img=document.createElement("img"); img.src=r.work; img.alt=`Saved whiteboard work for problem ${i+1}`; img.style.cssText="max-width:100%;border:1px solid #d6e6ef;border-radius:8px;background:white;";
+   w.append(h,p,a,t,img); responseSummary.appendChild(w);
+ });
+}
+function resizeWhiteboard() {
+ const w=canvas.clientWidth,h=canvas.clientHeight,r=window.devicePixelRatio||1;
+ canvas.width=Math.floor(w*r); canvas.height=Math.floor(h*r); context.setTransform(r,0,0,r,0,0); context.lineCap="round";context.lineJoin="round";
+}
+function getCanvasPoint(e) { const r=canvas.getBoundingClientRect(); return {x:e.clientX-r.left,y:e.clientY-r.top}; }
+function saveUndoState() { undoStack.push(canvas.toDataURL()); if(undoStack.length>20) undoStack.shift(); }
+function startDrawing(e) { e.preventDefault();saveUndoState();drawing=true;lastPoint=getCanvasPoint(e);canvas.setPointerCapture(e.pointerId); }
+function draw(e) {
+ if(!drawing)return;e.preventDefault();const p=getCanvasPoint(e);context.beginPath();context.moveTo(lastPoint.x,lastPoint.y);context.lineTo(p.x,p.y);
+ context.strokeStyle=erasing?"#ffffff":document.getElementById("penColor").value;context.lineWidth=erasing?24:Number(document.getElementById("lineWidth").value);context.stroke();lastPoint=p;
+}
+function stopDrawing(e) { if(!drawing)return;drawing=false;lastPoint=null;if(canvas.hasPointerCapture(e.pointerId))canvas.releasePointerCapture(e.pointerId); }
+function clearWhiteboard(save=true) { if(save)saveUndoState();context.clearRect(0,0,canvas.clientWidth,canvas.clientHeight);undoStack=[]; }
+function undoWhiteboard() {
+ if(!undoStack.length)return;const data=undoStack.pop(),img=new Image();img.onload=()=>{context.clearRect(0,0,canvas.clientWidth,canvas.clientHeight);context.drawImage(img,0,0,canvas.clientWidth,canvas.clientHeight);};img.src=data;
+}
+
+canvas.addEventListener("pointerdown",startDrawing);canvas.addEventListener("pointermove",draw);canvas.addEventListener("pointerup",stopDrawing);canvas.addEventListener("pointercancel",stopDrawing);
+document.getElementById("penButton").onclick=()=>erasing=false;
+document.getElementById("eraserButton").onclick=()=>erasing=true;
+document.getElementById("undoButton").onclick=undoWhiteboard;
+document.getElementById("clearButton").onclick=()=>{if(confirm("Clear all work from the whiteboard?"))clearWhiteboard(true);};
+document.getElementById("startButton").onclick=startAssessment;
+studentNameInput.addEventListener("keydown",e=>{if(e.key==="Enter")startAssessment();});
+nextButton.onclick=submitCurrentResponse;
+document.getElementById("restartButton").onclick=()=>location.reload();
+window.addEventListener("resize",()=>{if(!assessmentSection.classList.contains("hidden")){resizeWhiteboard();clearWhiteboard(false);}});
+</script>
 </body>
 </html>
